@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白夜 | 동탄국제고 웹 사업동아리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #0A0A0C;
+            color: #E2E8F0;
+            scroll-behavior: smooth;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .moon-glow {
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.08);
+        }
+        .logo-invert {
+            filter: invert(1) brightness(1.2);
+            mix-blend-mode: screen;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- 상단 네비게이션 -->
+    <nav class="fixed top-0 w-full z-40 bg-[#0A0A0C]/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="./logo.png" alt="백야 로고" class="h-8 w-auto logo-invert">
+                <span class="text-xs tracking-widest text-slate-400 uppercase hidden sm:inline">DGIHS Web Business</span>
+            </a>
+            <div class="flex items-center gap-6 text-sm font-medium">
+                <a href="#about" class="text-slate-300 hover:text-white transition">About</a>
+                <a href="#ventures" class="text-slate-300 hover:text-white transition">Ventures</a>
+                <a href="#recruit" class="text-slate-300 hover:text-white transition">Contact</a>
+                <button onclick="openAddModal()" class="px-3.5 py-1.5 rounded-full bg-[#D4AF37] text-black font-semibold text-xs hover:bg-[#e5c148] transition">
+                    + 사업체 등록
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero 섹션 -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16 overflow-hidden">
+        <div class="absolute w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+            <span class="px-3 py-1 rounded-full border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold tracking-wider mb-8">
+                DONGTAN GLOBAL HIGH SCHOOL
+            </span>
+            
+            <!-- 백야 캘리그라피 로고 -->
+            <div class="mb-6 p-4">
+                <img src="./logo.png" alt="白夜" class="h-28 sm:h-36 w-auto mx-auto logo-invert drop-shadow-[0_0_25px_rgba(255,255,255,0.25)]">
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4 leading-snug">
+                어둠을 밝히는 아이디어,<br>
+                <span class="gold-gradient">세상을 바꾸는 웹 비즈니스</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mb-10 leading-relaxed">
+                동탄국제고등학교 최고의 웹 사업동아리 <strong>백야(白夜)</strong>는<br class="hidden sm:inline">
+                기획부터 개발, 마케팅까지 실제 작동하는 웹 프로덕트와 비즈니스를 만듭니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#ventures" class="px-7 py-3.5 rounded-lg bg-white text-black font-bold text-sm hover:bg-slate-200 transition">
+                    사업 포트폴리오 보기
+                </a>
+                <a href="#about" class="px-7 py-3.5 rounded-lg border border-white/20 text-white font-medium text-sm hover:bg-white/5 transition">
+                    동아리 소개
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About 섹션 -->
+    <section id="about" class="py-24 px-6 border-t border-white/10 bg-[#0D0D10]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-2">Identity & Vision</h2>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white">해가 지지 않는 열정으로 만드는 가치</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-2xl bg-[#131318] border border-white/10">
+                    <div class="text-[#D4AF37] font-bold text-lg mb-2">01. Real Business</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">단순한 코딩 연습이나 토이 프로젝트에 머물지 않고, 실제 사용자와 수익 모델을 갖춘 웹 서비스를 런칭합니다.</p>
+                </div>
+                <div class="p-7 rounded-2xl bg-[#131318] border border-white/10">
+                    <div class="text-[#D4AF37] font-bold text-lg mb-2">02. Full-Cycle Execution</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">시장 조사, UI/UX 디자인, 풀스택 웹 개발, 그로스 마케팅까지 비즈니스 전 과정을 주도적으로 실행합니다.</p>
+                </div>
+                <div class="p-7 rounded-2xl bg-[#131318] border border-white/10">
+                    <div class="text-[#D4AF37] font-bold text-lg mb-2">03. Global Insight</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">동탄국제고 학생들의 넓은 시야와 창의력을 바탕으로 교내외의 불편함을 해결하는 혁신적인 솔루션을 제시합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Ventures (사업체 쇼케이스) -->
+    <section id="ventures" class="py-24 px-6 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-2">Our Ventures</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white">백야가 구축한 웹 사업체</h3>
+                </div>
+                <!-- 필터 버튼 -->
+                <div class="flex gap-2">
+                    <button onclick="filterVentures('ALL')" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition" data-filter="ALL">전체</button>
+                    <button onclick="filterVentures('LIVE')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="LIVE">LIVE</button>
+                    <button onclick="filterVentures('BETA')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="BETA">BETA</button>
+                    <button onclick="filterVentures('COMING SOON')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="COMING SOON">출시 예정</button>
+                </div>
+            </div>
+
+            <!-- 사업체 카드 그리드 -->
+            <div id="venture-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JS로 렌더링됨 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Recruit & Contact -->
+    <section id="recruit" class="py-24 px-6 border-t border-white/10 bg-[#0D0D10] text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-3">Join & Partner</h2>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">백야와 함께 다음 비즈니스를 만드세요</h3>
+            <p class="text-slate-400 text-sm mb-8 leading-relaxed">
+                신입 부원 지원, 교내외 협업 제안, 서비스 피드백 등 언제든 환영합니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:baekya.dgihs@example.com" class="px-6 py-3 rounded-lg bg-[#D4AF37] text-black font-bold text-sm hover:bg-[#e5c148] transition">
+                    제휴 및 문의 메일 보내기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="py-10 px-6 border-t border-white/10 text-center text-xs text-slate-500">
+        <p class="mb-1 text-slate-400 font-semibold">동탄국제고등학교 웹 사업동아리 백야 (白夜)</p>
+        <p>© 2026 BAEKYA. All rights reserved.</p>
+    </footer>
+
+    <!-- 상세 보기 모달 -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-lg w-full p-7 relative shadow-2xl">
+            <button onclick="closeDetailModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+            <div id="modal-badge" class="inline-block px-2.5 py-1 rounded text-[11px] font-bold mb-3"></div>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-2"></h3>
+            <p id="modal-summary" class="text-sm text-[#D4AF37] font-medium mb-5"></p>
+            <div class="space-y-4 text-sm text-slate-300 border-t border-white/10 pt-4">
+                <div>
+                    <span class="text-xs text-slate-500 block mb-1">서비스 상세 설명</span>
+                    <p id="modal-desc" class="leading-relaxed"></p>
+                </div>
+                <div class="flex justify-between pt-2">
+                    <div>
+                        <span class="text-xs text-slate-500 block">핵심 지표 / 성과</span>
+                        <span id="modal-kpi" class="font-semibold text-white"></span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">담당 팀</span>
+                        <span id="modal-team" class="font-semibold text-white"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-7">
+                <a id="modal-link" href="#" target="_blank" class="block w-full text-center py-3 rounded-lg bg-white text-black font-bold text-sm hover:bg-slate-200 transition">
+                    서비스 바로가기 ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 새 사업체 등록 모달 -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-md w-full p-7 relative">
+            <button onclick="closeAddModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+            <h3 class="text-xl font-bold text-white mb-4">새 사업체 추가</h3>
+            <form onsubmit="addVenture(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">사업체 / 서비스명</label>
+                    <input type="text" id="input-title" required placeholder="예: DGIHS 마켓" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">운영 상태</label>
+                        <select id="input-status" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                            <option value="LIVE">LIVE</option>
+                            <option value="BETA">BETA</option>
+                            <option value="COMING SOON">COMING SOON</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">핵심 성과 (KPI)</label>
+                        <input type="text" id="input-kpi" placeholder="예: 가입자 320명" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">한 줄 요약</label>
+                    <input type="text" id="input-summary" required placeholder="서비스의 핵심 가치를 한 줄로 입력하세요" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">상세 설명</label>
+                    <textarea id="input-desc" rows="3" required placeholder="해결하고자 하는 문제와 주요 기능을 적어주세요" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">서비스 URL</label>
+                    <input type="url" id="input-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+                <button type="submit" class="w-full py-3 mt-2 rounded-lg bg-[#D4AF37] text-black font-bold hover:bg-[#e5c148] transition">
+                    포트폴리오에 등록하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 초기 샘플 사업체 데이터 (추후 실제 백야 사업체로 수정 가능)
+        const defaultVentures = [
+            {
+                id: 1,
+                title: "DGIHS Insight",
+                status: "LIVE",
+                summary: "동탄국제고 학생들을 위한 교내 학술·진로 아카이브 플랫폼",
+                desc: "선배들의 탐구 보고서 구조와 독서 리스트, 교내 대회 팁을 체계적으로 검색하고 열람할 수 있는 지식 공유 웹 서비스입니다.",
+                kpi: "누적 방문 4,200회+",
+                team: "백야 1기 기획·개발팀",
+                url: "#"
+            },
+            {
+                id: 2,
+                title: "NightStudy Mate",
+                status: "BETA",
+                summary: "기숙사 자습 시간 관리 및 스터디 그룹 매칭 웹앱",
+                desc: "야간 자율학습 시간표에 맞춘 뽀모도로 타이머와 과목별 질문·답변 매칭 기능을 제공하여 학습 효율을 극대화합니다.",
+                kpi: "베타 테스터 180명",
+                team: "백야 프로덕트 A팀",
+                url: "#"
+            },
+            {
+                id: 3,
+                title: "Global Bridge",
+                status: "COMING SOON",
+                summary: "국제고 학생들을 위한 모의유엔(MUN) 및 영자신문 통합 허브",
+                desc: "국제 이슈 브리핑 자동 요약과 모의유엔 결의안 작성 협업 툴을 결합한 차세대 웹 비즈니스를 준비 중입니다.",
+                kpi: "2026 하반기 런칭 예정",
+                team: "백야 신사업 TF",
+                url: "#"
+            }
+        ];
+
+        let ventures = JSON.parse(localStorage.getItem('baekya_ventures')) || defaultVentures;
+        let currentFilter = 'ALL';
+
+        function getBadgeStyle(status) {
+            if (status === 'LIVE') return 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+            if (status === 'BETA') return 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            return 'bg-slate-500/20 text-slate-300 border border-slate-500/30';
+        }
+
+        function renderVentures() {
+            const grid = document.getElementById('venture-grid');
+            const filtered = currentFilter === 'ALL' ? ventures : ventures.filter(v => v.status === currentFilter);
+            
+            grid.innerHTML = filtered.map(v => `
+                <div onclick="openDetailModal(${v.id})" class="cursor-pointer p-6 rounded-2xl bg-[#131318] border border-white/10 card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold ${getBadgeStyle(v.status)}">${v.status}</span>
+                            <span class="text-xs text-slate-500">${v.kpi}</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-2">${v.title}</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">${v.summary}</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-[#D4AF37] font-semibold">
+                        <span>상세 정보 보기</span>
+                        <span>→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterVentures(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === status) {
+                    btn.className = 'filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+                }
+            });
+            renderVentures();
+        }
+
+        function openDetailModal(id) {
+            const v = ventures.find(item => item.id === id);
+            if (!v) return;
+            const badge = document.getElementById('modal-badge');
+            badge.className = `inline-block px-2.5 py-0.5 rounded text-[11px] font-bold mb-3 ${getBadgeStyle(v.status)}`;
+            badge.textContent = v.status;
+            document.getElementById('modal-title').textContent = v.title;
+            document.getElementById('modal-summary').textContent = v.summary;
+            document.getElementById('modal-desc').textContent = v.desc;
+            document.getElementById('modal-kpi').textContent = v.kpi || '-';
+            document.getElementById('modal-team').textContent = v.team || '백야 공식 팀';
+            document.getElementById('modal-link').href = v.url || '#';
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.getElementById('detail-modal').classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.getElementById('detail-modal').classList.remove('flex');
+        }
+
+        function openAddModal() {
+            document.getElementById('add-modal').classList.remove('hidden');
+            document.getElementById('add-modal').classList.add('flex');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-modal').classList.add('hidden');
+            document.getElementById('add-modal').classList.remove('flex');
+        }
+
+        function addVenture(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('input-title').value,
+                status: document.getElementById('input-status').value,
+                kpi: document.getElementById('input-kpi').value || '신규 런칭',
+                summary: document.getElementById('input-summary').value,
+                desc: document.getElementById('input-desc').value,
+                team: '백야 사업팀',
+                url: document.getElementById('input-url').value || '#'
+            };
+            ventures.unshift(newItem);
+            localStorage.setItem('baekya_ventures', JSON.stringify(ventures));
+            renderVentures();
+            closeAddModal();
+            e.target.reset();
+        }
+
+        // 초기 렌더링
+        renderVentures();
+    </script>
+</body>
+</html>
