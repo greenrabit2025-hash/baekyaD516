@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>白夜 | 동탄국제고 웹 사업동아리</title>
+    <title>白夜 | 동탄국제고 웹 사업동아리 (v3.0)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <style>
@@ -18,21 +18,20 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* 흰 배경을 어두운 배경 위에 자연스럽게 녹여 직사각형 제거 */
         .baekya-logo {
-            filter: invert(1) contrast(1.8) brightness(1.15);
-            mix-blend-mode: lighten;
+            filter: invert(1) contrast(2.2) brightness(1.2);
+            mix-blend-mode: screen;
         }
         .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .card-hover:hover {
-            transform: translateY(-6px);
-            border-color: rgba(212, 175, 55, 0.5);
-            box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 14px 32px -12px rgba(212, 175, 55, 0.18);
         }
         .admin-editable {
-            outline: 1px dashed rgba(212, 175, 55, 0.75);
+            outline: 1px dashed rgba(212, 175, 55, 0.8);
             padding: 4px 8px;
             border-radius: 6px;
             background: rgba(212, 175, 55, 0.06);
@@ -41,43 +40,50 @@
 </head>
 <body class="antialiased selection:bg-[#D4AF37] selection:text-black">
 
-    <!-- 관리자 전용 플로팅 패널 -->
-    <div id="admin-toolbar" class="hidden fixed bottom-5 right-5 z-50 bg-[#18181F] border border-[#D4AF37] rounded-2xl p-4 shadow-2xl flex-col gap-2.5 max-w-xs">
-        <div class="flex items-center justify-between gap-4">
+    <!-- 관리자 제어 패널 -->
+    <div id="admin-toolbar" class="hidden fixed bottom-5 right-5 z-50 bg-[#16161D] border border-[#D4AF37]/80 rounded-2xl p-4 shadow-2xl flex-col gap-2.5 w-80 max-w-[92vw]">
+        <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-[#D4AF37] flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
-                관리자 제어 패널
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                관리자 제어 패널 (v3.0)
             </span>
             <button type="button" onclick="toggleEditMode()" id="edit-mode-btn" class="px-2.5 py-1 rounded bg-[#D4AF37] text-black text-[11px] font-bold hover:bg-[#e5c148] transition">
                 문구 수정 켜기
             </button>
         </div>
         <p class="text-[11px] text-slate-400 leading-snug">
-            문구 수정 켜기를 누르면 화면의 제목과 소개글을 직접 클릭해 수정할 수 있습니다.
+            문구 수정 켜기를 누른 뒤 화면의 텍스트를 직접 클릭해 고칠 수 있습니다.
         </p>
-        <div class="flex gap-2 pt-1">
-            <button type="button" onclick="openVentureFormModal()" class="flex-1 py-1.5 rounded bg-white text-black text-xs font-bold hover:bg-slate-200 transition">
+        <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="openVentureFormModal()" class="py-1.5 px-2 rounded bg-white text-black text-xs font-bold hover:bg-slate-200 transition">
                 + 새 사업체
             </button>
-            <button type="button" onclick="resetSiteData()" class="px-2.5 py-1.5 rounded bg-white/10 text-slate-300 text-xs hover:bg-white/20 transition">
-                초기화
+            <button type="button" onclick="openAdminConsoleModal('accounts')" class="py-1.5 px-2 rounded bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/40 text-xs font-bold hover:bg-[#D4AF37]/30 transition">
+                계정 관리
+            </button>
+            <button type="button" onclick="openAdminConsoleModal('inquiries')" class="py-1.5 px-2 rounded bg-white/10 text-slate-200 text-xs font-semibold hover:bg-white/15 transition">
+                문의함 (<span id="admin-inquiry-count">0</span>)
+            </button>
+            <button type="button" onclick="openAdminConsoleModal('data')" class="py-1.5 px-2 rounded bg-white/10 text-slate-200 text-xs font-semibold hover:bg-white/15 transition">
+                백업 / 초기화
             </button>
         </div>
     </div>
 
     <!-- 상단 네비게이션 -->
-    <nav class="fixed top-0 w-full z-40 bg-[#0A0A0C]/85 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
+    <nav class="fixed top-0 w-full z-40 bg-[#0A0A0C]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 shrink-0">
                 <img src="./logo.png" alt="백야 로고" class="h-8 w-auto baekya-logo">
                 <span class="text-xs tracking-widest text-slate-400 uppercase hidden sm:inline">DGIHS Web Business</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300 font-mono">v3.0</span>
             </a>
-            <div class="flex items-center gap-5 text-sm font-medium">
+
+            <div class="flex items-center gap-4 md:gap-6 text-sm font-medium">
                 <a href="#about" class="text-slate-300 hover:text-white transition hidden md:inline">About</a>
                 <a href="#ventures" class="text-slate-300 hover:text-white transition hidden md:inline">Ventures</a>
                 <a href="#recruit" class="text-slate-300 hover:text-white transition hidden md:inline">Contact</a>
 
-                <!-- 비로그인 상태 -->
                 <div id="auth-logged-out" class="flex items-center gap-2">
                     <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg border border-white/20 text-slate-200 text-xs hover:bg-white/10 transition">
                         로그인
@@ -87,8 +93,7 @@
                     </button>
                 </div>
 
-                <!-- 로그인 상태 -->
-                <div id="auth-logged-in" class="hidden items-center gap-3">
+                <div id="auth-logged-in" class="hidden items-center gap-2.5">
                     <span id="user-badge" class="text-xs font-semibold text-slate-200"></span>
                     <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-300 text-xs hover:bg-white/20 transition">
                         로그아웃
@@ -107,7 +112,6 @@
                 DONGTAN GLOBAL HIGH SCHOOL
             </span>
 
-            <!-- 백야 캘리그라피 로고 -->
             <div class="mb-6">
                 <img src="./logo.png" alt="白夜" class="h-28 sm:h-36 w-auto mx-auto baekya-logo">
             </div>
@@ -133,11 +137,12 @@
     <!-- 2. About 섹션 -->
     <section id="about" class="py-24 px-6 border-t border-white/10 bg-[#0D0D10]">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-14">
                 <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-2">Identity & Vision</h2>
                 <h3 id="site-about-title" data-key="aboutTitle" class="editable-text text-2xl sm:text-3xl font-bold text-white">해가 지지 않는 열정으로 만드는 가치</h3>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                 <div class="p-7 rounded-2xl bg-[#131318] border border-white/10">
                     <div class="text-[#D4AF37] font-bold text-lg mb-2">01. Real Business</div>
                     <p id="site-card1-desc" data-key="card1Desc" class="editable-text text-slate-400 text-sm leading-relaxed">단순한 코딩 연습이나 토이 프로젝트에 머물지 않고, 실제 사용자와 수익 모델을 갖춘 웹 서비스를 런칭합니다.</p>
@@ -151,22 +156,51 @@
                     <p id="site-card3-desc" data-key="card3Desc" class="editable-text text-slate-400 text-sm leading-relaxed">동탄국제고 학생들의 넓은 시야와 창의력을 바탕으로 교내외의 불편함을 해결하는 혁신적인 솔루션을 제시합니다.</p>
                 </div>
             </div>
+
+            <!-- 핵심 지표 요약 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#131318] border border-white/10 text-center">
+                <div>
+                    <div id="stat-ventures" class="text-2xl font-bold text-[#D4AF37]">3+</div>
+                    <div class="text-xs text-slate-400 mt-1">운영·기획 사업체</div>
+                </div>
+                <div>
+                    <div id="stat-users" class="text-2xl font-bold text-white">4,200+</div>
+                    <div class="text-xs text-slate-400 mt-1">누적 방문·이용 지표</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-white">4 Parts</div>
+                    <div class="text-xs text-slate-400 mt-1">기획·디자인·개발·마케팅</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-emerald-400">LIVE</div>
+                    <div class="text-xs text-slate-400 mt-1">실전 웹 프로덕트 운영</div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- 3. Ventures (사업체 쇼케이스) -->
     <section id="ventures" class="py-24 px-6 border-t border-white/10">
         <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
                 <div>
                     <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-2">Our Ventures</h2>
-                    <h3 class="text-2xl sm:text-3xl font-bold text-white">백야가 구축한 웹 사업체</h3>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white">
+                        백야가 구축한 웹 사업체 <span id="venture-count" class="text-sm font-normal text-slate-400 ml-1"></span>
+                    </h3>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="filterVentures('ALL')" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition" data-filter="ALL">전체</button>
-                    <button type="button" onclick="filterVentures('LIVE')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="LIVE">LIVE</button>
-                    <button type="button" onclick="filterVentures('BETA')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="BETA">BETA</button>
-                    <button type="button" onclick="filterVentures('COMING SOON')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="COMING SOON">출시 예정</button>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- 검색창 -->
+                    <input type="search" id="venture-search" oninput="renderVentures()" placeholder="사업체명·팀·요약 검색..." class="px-3.5 py-1.5 rounded-full bg-[#131318] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]">
+
+                    <!-- 상태 필터 -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="filterVentures('ALL')" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition" data-filter="ALL">전체</button>
+                        <button type="button" onclick="filterVentures('LIVE')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="LIVE">LIVE</button>
+                        <button type="button" onclick="filterVentures('BETA')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="BETA">BETA</button>
+                        <button type="button" onclick="filterVentures('COMING SOON')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition" data-filter="COMING SOON">출시 예정</button>
+                    </div>
                 </div>
             </div>
 
@@ -175,25 +209,54 @@
     </section>
 
     <!-- 4. Recruit & Contact -->
-    <section id="recruit" class="py-24 px-6 border-t border-white/10 bg-[#0D0D10] text-center">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-3">Join & Partner</h2>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">백야와 함께 다음 비즈니스를 만드세요</h3>
-            <p id="site-contact-desc" data-key="contactDesc" class="editable-text text-slate-400 text-sm mb-8 leading-relaxed">
-                신입 부원 지원, 교내외 협업 제안, 서비스 피드백 등 언제든 환영합니다.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="mailto:baekya.dgihs@example.com" class="px-6 py-3 rounded-lg bg-[#D4AF37] text-black font-bold text-sm hover:bg-[#e5c148] transition">
-                    제휴 및 문의 메일 보내기
-                </a>
+    <section id="recruit" class="py-24 px-6 border-t border-white/10 bg-[#0D0D10]">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-xs font-bold tracking-widest text-[#D4AF37] uppercase mb-2">Join & Partner</h2>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">백야와 함께 다음 비즈니스를 만드세요</h3>
+                <p id="site-contact-desc" data-key="contactDesc" class="editable-text text-slate-400 text-sm leading-relaxed">
+                    신입 부원 지원, 교내외 협업 제안, 서비스 피드백 등 언제든 환영합니다.
+                </p>
             </div>
+
+            <!-- 문의/협업 접수 폼 -->
+            <form onsubmit="submitInquiry(event)" class="p-6 sm:p-8 rounded-2xl bg-[#131318] border border-white/10 space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">이름 / 소속</label>
+                        <input type="text" id="inq-name" required placeholder="예: 김민수 (동탄국제고 / 외부)" class="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">문의 유형</label>
+                        <select id="inq-type" class="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                            <option value="사업 제휴·협업">사업 제휴·협업</option>
+                            <option value="신입 부원 문의">신입 부원 문의</option>
+                            <option value="서비스 피드백">서비스 피드백</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">연락처 또는 이메일</label>
+                    <input type="text" id="inq-contact" required placeholder="이메일 또는 연락처" class="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">내용</label>
+                    <textarea id="inq-message" rows="3" required placeholder="제안하거나 문의하실 내용을 적어주세요." class="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]"></textarea>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <span id="inq-feedback" class="text-xs text-emerald-400 hidden">문의가 접수되었습니다. 관리자 패널에서 확인할 수 있습니다.</span>
+                    <button type="submit" class="ml-auto px-6 py-2.5 rounded-lg bg-[#D4AF37] text-black font-bold text-sm hover:bg-[#e5c148] transition">
+                        문의 접수하기
+                    </button>
+                </div>
+            </form>
         </div>
     </section>
 
     <!-- 푸터 -->
     <footer class="py-10 px-6 border-t border-white/10 text-center text-xs text-slate-500">
         <p class="mb-1 text-slate-400 font-semibold">동탄국제고등학교 웹 사업동아리 백야 (白夜)</p>
-        <p>© 2026 BAEKYA. All rights reserved.</p>
+        <p>© 2026 BAEKYA. All rights reserved. · Build v3.0</p>
     </footer>
 
     <!-- ================= 모달 영역 ================= -->
@@ -208,7 +271,6 @@
                 <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="text-slate-500 hover:text-slate-300 pb-1">회원가입</button>
             </div>
 
-            <!-- 로그인 폼 -->
             <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3 text-sm">
                 <div>
                     <label class="block text-xs text-slate-400 mb-1">아이디</label>
@@ -227,10 +289,9 @@
                 </div>
             </form>
 
-            <!-- 회원가입 폼 -->
             <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3 text-sm">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1">이름 / 닉네임</label>
+                    <label class="block text-xs text-slate-400 mb-1">이름 / 기수</label>
                     <input type="text" id="signup-name" required placeholder="예: 홍길동 (15기)" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
                 </div>
                 <div>
@@ -244,7 +305,7 @@
                 <div>
                     <label class="block text-xs text-slate-400 mb-1">관리자 인증 코드 (선택)</label>
                     <input type="password" id="signup-admin-code" placeholder="일반 부원은 비워두세요" class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
-                    <span class="text-[10px] text-slate-500 mt-1 block">* 운영진 코드(BAEKYA2026) 입력 시 관리자 권한 부여</span>
+                    <span class="text-[10px] text-slate-500 mt-1 block">* 운영진 코드 입력 시 관리자 권한 부여</span>
                 </div>
                 <p id="signup-error" class="text-xs text-rose-400 hidden"></p>
                 <button type="submit" class="w-full py-2.5 mt-2 rounded-lg bg-white text-black font-bold hover:bg-slate-200 transition">
@@ -254,11 +315,14 @@
         </div>
     </div>
 
-    <!-- 2. 사업체 상세 보기 모달 -->
+    <!-- 2. 사업체 상세 모달 -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-lg w-full p-7 relative shadow-2xl">
             <button type="button" onclick="closeDetailModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
-            <div id="modal-badge" class="inline-block px-2.5 py-1 rounded text-[11px] font-bold mb-3"></div>
+            <div class="flex items-center gap-2 mb-3">
+                <div id="modal-badge" class="inline-block px-2.5 py-1 rounded text-[11px] font-bold"></div>
+                <span id="modal-featured" class="hidden px-2.5 py-1 rounded text-[11px] font-bold bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40">FEATURED</span>
+            </div>
             <h3 id="modal-title" class="text-2xl font-bold text-white mb-2"></h3>
             <p id="modal-summary" class="text-sm text-[#D4AF37] font-medium mb-5"></p>
             <div class="space-y-4 text-sm text-slate-300 border-t border-white/10 pt-4">
@@ -277,7 +341,7 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-7 flex gap-3">
+            <div class="mt-7 flex gap-2.5">
                 <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-lg bg-white text-black font-bold text-sm hover:bg-slate-200 transition">
                     서비스 바로가기 ↗
                 </a>
@@ -293,7 +357,7 @@
 
     <!-- 3. 관리자 전용: 사업체 추가 / 수정 모달 -->
     <div id="venture-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-md w-full p-7 relative">
+        <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-md w-full p-7 relative max-h-[90vh] overflow-y-auto">
             <button type="button" onclick="closeVentureFormModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
             <h3 id="venture-form-title" class="text-xl font-bold text-white mb-4">새 사업체 추가</h3>
             <form onsubmit="saveVenture(event)" class="space-y-3 text-sm">
@@ -332,6 +396,10 @@
                     <label class="block text-xs text-slate-400 mb-1">서비스 URL</label>
                     <input type="text" id="input-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-[#D4AF37]">
                 </div>
+                <label class="flex items-center gap-2 pt-1 text-xs text-slate-300 cursor-pointer">
+                    <input type="checkbox" id="input-featured" class="rounded accent-[#D4AF37]">
+                    대표 추천 사업체(FEATURED)로 강조 표시
+                </label>
                 <button type="submit" class="w-full py-3 mt-2 rounded-lg bg-[#D4AF37] text-black font-bold hover:bg-[#e5c148] transition">
                     저장하기
                 </button>
@@ -339,8 +407,76 @@
         </div>
     </div>
 
+    <!-- 4. 관리자 콘솔 모달 (계정 관리 / 문의함 / 백업·초기화) -->
+    <div id="admin-console-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#141419] border border-white/15 rounded-2xl max-w-2xl w-full p-7 relative max-h-[88vh] overflow-y-auto shadow-2xl">
+            <button type="button" onclick="closeAdminConsoleModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+
+            <div class="flex flex-wrap gap-4 border-b border-white/10 pb-3 mb-6 text-sm font-bold">
+                <button type="button" id="console-tab-accounts" onclick="switchConsoleTab('accounts')" class="text-white border-b-2 border-[#D4AF37] pb-1">계정 관리</button>
+                <button type="button" id="console-tab-inquiries" onclick="switchConsoleTab('inquiries')" class="text-slate-500 hover:text-slate-300 pb-1">문의함</button>
+                <button type="button" id="console-tab-data" onclick="switchConsoleTab('data')" class="text-slate-500 hover:text-slate-300 pb-1">백업 및 초기화</button>
+            </div>
+
+            <!-- 계정 관리 탭 -->
+            <div id="console-panel-accounts" class="space-y-5 text-sm">
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold text-[#D4AF37]">관리자 가입 인증 코드</div>
+                        <div class="text-[11px] text-slate-400">회원가입 시 관리자 권한을 부여하는 코드입니다.</div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="admin-code-input" class="px-3 py-1.5 rounded bg-black/60 border border-white/15 text-xs text-white font-mono">
+                        <button type="button" onclick="updateAdminCode()" class="px-3 py-1.5 rounded bg-[#D4AF37] text-black text-xs font-bold hover:bg-[#e5c148] transition">
+                            코드 변경
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="py-2.5 px-2">이름</th>
+                                <th class="py-2.5 px-2">아이디</th>
+                                <th class="py-2.5 px-2">권한</th>
+                                <th class="py-2.5 px-2 text-right">관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-table-body" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 문의함 탭 -->
+            <div id="console-panel-inquiries" class="hidden space-y-3 text-xs">
+                <div id="inquiries-list" class="space-y-3"></div>
+            </div>
+
+            <!-- 백업 및 초기화 탭 -->
+            <div id="console-panel-data" class="hidden space-y-4 text-xs">
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                    <div class="font-bold text-white text-sm">전체 사이트 데이터 JSON 내보내기 / 가져오기</div>
+                    <p class="text-slate-400 leading-relaxed">사업체 목록, 문구, 계정, 문의 내역을 JSON 형태로 복사·백업하거나 복원할 수 있습니다.</p>
+                    <textarea id="backup-json-area" rows="7" class="w-full p-3 rounded-lg bg-black/60 border border-white/15 font-mono text-[11px] text-slate-200 focus:outline-none focus:border-[#D4AF37]"></textarea>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded bg-white text-black font-bold hover:bg-slate-200 transition">
+                            현재 데이터 불러오기
+                        </button>
+                        <button type="button" onclick="importBackupJson()" class="px-3.5 py-2 rounded bg-[#D4AF37] text-black font-bold hover:bg-[#e5c148] transition">
+                            입력한 JSON으로 복원
+                        </button>
+                        <button type="button" onclick="resetSiteData()" class="px-3.5 py-2 rounded bg-rose-600/20 text-rose-300 border border-rose-500/30 font-bold hover:bg-rose-600/30 transition ml-auto">
+                            전체 초기값 리셋
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const ADMIN_SECRET_CODE = "BAEKYA2026";
+        const DEFAULT_ADMIN_CODE = "BAEKYA2026";
 
         const defaultUsers = [
             { id: "admin", pw: "baekya516", name: "백야 총괄관리자", role: "admin" }
@@ -361,6 +497,7 @@
                 id: 1,
                 title: "DGIHS Insight",
                 status: "LIVE",
+                featured: true,
                 summary: "동탄국제고 학생들을 위한 교내 학술·진로 아카이브 플랫폼",
                 desc: "선배들의 탐구 보고서 구조와 독서 리스트, 교내 대회 팁을 체계적으로 검색하고 열람할 수 있는 지식 공유 웹 서비스입니다.",
                 kpi: "누적 방문 4,200회+",
@@ -371,6 +508,7 @@
                 id: 2,
                 title: "NightStudy Mate",
                 status: "BETA",
+                featured: false,
                 summary: "기숙사 자습 시간 관리 및 스터디 그룹 매칭 웹앱",
                 desc: "야간 자율학습 시간표에 맞춘 뽀모도로 타이머와 과목별 질문·답변 매칭 기능을 제공하여 학습 효율을 극대화합니다.",
                 kpi: "베타 테스터 180명",
@@ -381,6 +519,7 @@
                 id: 3,
                 title: "Global Bridge",
                 status: "COMING SOON",
+                featured: false,
                 summary: "국제고 학생들을 위한 모의유엔(MUN) 및 영자신문 통합 허브",
                 desc: "국제 이슈 브리핑 자동 요약과 모의유엔 결의안 작성 협업 툴을 결합한 차세대 웹 비즈니스를 준비 중입니다.",
                 kpi: "2026 하반기 런칭 예정",
@@ -426,12 +565,21 @@
             return "https://" + trimmed;
         }
 
+        let adminCode = safeStorageGet('baekya_admin_code', DEFAULT_ADMIN_CODE);
         let users = safeStorageGet('baekya_users', defaultUsers);
         let currentUser = safeStorageGet('baekya_current_user', null);
         let siteTexts = { ...defaultSiteTexts, ...safeStorageGet('baekya_texts', {}) };
         let ventures = safeStorageGet('baekya_ventures', defaultVentures);
+        let inquiries = safeStorageGet('baekya_inquiries', []);
         let currentFilter = 'ALL';
         let isEditMode = false;
+
+        function updateStatsAndCounts() {
+            const statV = document.getElementById('stat-ventures');
+            const inqCount = document.getElementById('admin-inquiry-count');
+            if (statV) statV.textContent = `${ventures.length}+`;
+            if (inqCount) inqCount.textContent = inquiries.length;
+        }
 
         function applySiteTexts() {
             document.querySelectorAll('.editable-text').forEach(el => {
@@ -486,6 +634,7 @@
                 adminToolbar.classList.remove('flex');
                 disableEditModeCleanly();
             }
+            updateStatsAndCounts();
             renderVentures();
         }
 
@@ -555,7 +704,7 @@
                 return;
             }
 
-            if (code && code !== ADMIN_SECRET_CODE) {
+            if (code && code !== adminCode) {
                 err.textContent = '관리자 인증 코드가 올바르지 않습니다.';
                 err.classList.remove('hidden');
                 return;
@@ -565,7 +714,7 @@
                 id,
                 pw,
                 name,
-                role: code === ADMIN_SECRET_CODE ? 'admin' : 'member'
+                role: code === adminCode ? 'admin' : 'member'
             };
 
             users.push(newUser);
@@ -611,14 +760,18 @@
         }
 
         function resetSiteData() {
-            if (!confirm('모든 문구와 사업체 목록을 초기 기본값으로 되돌릴까요?')) return;
+            if (!confirm('사업체, 문구, 문의 내역을 초기값으로 되돌릴까요?')) return;
             disableEditModeCleanly();
             safeStorageRemove('baekya_texts');
             safeStorageRemove('baekya_ventures');
+            safeStorageRemove('baekya_inquiries');
             siteTexts = { ...defaultSiteTexts };
             ventures = [...defaultVentures];
+            inquiries = [];
             applySiteTexts();
+            updateStatsAndCounts();
             renderVentures();
+            renderInquiries();
         }
 
         function getBadgeStyle(status) {
@@ -627,16 +780,51 @@
             return 'bg-slate-500/20 text-slate-300 border border-slate-500/30';
         }
 
+        function moveVenture(event, id, delta) {
+            event.stopPropagation();
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const idx = ventures.findIndex(v => Number(v.id) === Number(id));
+            if (idx === -1) return;
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= ventures.length) return;
+            const [item] = ventures.splice(idx, 1);
+            ventures.splice(targetIdx, 0, item);
+            safeStorageSet('baekya_ventures', ventures);
+            renderVentures();
+        }
+
         function renderVentures() {
             const grid = document.getElementById('venture-grid');
-            const filtered = currentFilter === 'ALL' ? ventures : ventures.filter(v => v.status === currentFilter);
+            const countEl = document.getElementById('venture-count');
+            const searchQuery = (document.getElementById('venture-search')?.value || '').trim().toLowerCase();
             const isAdmin = Boolean(currentUser && currentUser.role === 'admin');
 
-            grid.innerHTML = filtered.map(v => `
-                <div onclick="openDetailModal(${Number(v.id)})" class="cursor-pointer p-6 rounded-2xl bg-[#131318] border border-white/10 card-hover flex flex-col justify-between">
+            const filtered = ventures.filter(v => {
+                const statusMatch = currentFilter === 'ALL' || v.status === currentFilter;
+                const textMatch = !searchQuery ||
+                    String(v.title).toLowerCase().includes(searchQuery) ||
+                    String(v.summary).toLowerCase().includes(searchQuery) ||
+                    String(v.team || '').toLowerCase().includes(searchQuery);
+                return statusMatch && textMatch;
+            });
+
+            if (countEl) countEl.textContent = `(${filtered.length}개 표시)`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-slate-500 border border-dashed border-white/10 rounded-2xl">조건에 맞는 사업체가 없습니다.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(v => {
+                const fullIndex = ventures.findIndex(item => Number(item.id) === Number(v.id));
+                return `
+                <div onclick="openDetailModal(${Number(v.id)})" class="cursor-pointer p-6 rounded-2xl bg-[#131318] border ${v.featured ? 'border-[#D4AF37]/45' : 'border-white/10'} card-hover flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold ${getBadgeStyle(v.status)}">${escapeHtml(v.status)}</span>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold ${getBadgeStyle(v.status)}">${escapeHtml(v.status)}</span>
+                                ${v.featured ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40">FEATURED</span>` : ''}
+                            </div>
                             <span class="text-xs text-slate-500">${escapeHtml(v.kpi)}</span>
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2">${escapeHtml(v.title)}</h4>
@@ -644,19 +832,25 @@
                     </div>
                     <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-[#D4AF37] font-semibold">
                         <span>${isAdmin ? '상세 보기 / 수정·삭제' : '상세 정보 보기'}</span>
-                        <span>→</span>
+                        <div class="flex items-center gap-2">
+                            ${isAdmin ? `
+                                <button type="button" onclick="moveVenture(event, ${v.id}, -1)" ${fullIndex === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 disabled:opacity-30 hover:bg-white/20">↑</button>
+                                <button type="button" onclick="moveVenture(event, ${v.id}, 1)" ${fullIndex === ventures.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 disabled:opacity-30 hover:bg-white/20">↓</button>
+                            ` : `<span>→</span>`}
+                        </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function filterVentures(status) {
             currentFilter = status;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.filter === status) {
-                    btn.className = 'filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition';
+                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition';
                 } else {
-                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition';
                 }
             });
             renderVentures();
@@ -668,8 +862,13 @@
             const isAdmin = Boolean(currentUser && currentUser.role === 'admin');
 
             const badge = document.getElementById('modal-badge');
-            badge.className = `inline-block px-2.5 py-1 rounded text-[11px] font-bold mb-3 ${getBadgeStyle(v.status)}`;
+            badge.className = `inline-block px-2.5 py-1 rounded text-[11px] font-bold ${getBadgeStyle(v.status)}`;
             badge.textContent = v.status;
+
+            const featEl = document.getElementById('modal-featured');
+            if (v.featured) featEl.classList.remove('hidden');
+            else featEl.classList.add('hidden');
+
             document.getElementById('modal-title').textContent = v.title;
             document.getElementById('modal-summary').textContent = v.summary;
             document.getElementById('modal-desc').textContent = v.desc;
@@ -714,6 +913,7 @@
                 document.getElementById('input-summary').value = v.summary || '';
                 document.getElementById('input-desc').value = v.desc || '';
                 document.getElementById('input-url').value = v.url || '';
+                document.getElementById('input-featured').checked = Boolean(v.featured);
             } else {
                 formTitle.textContent = '새 사업체 추가';
                 editIdInput.value = '';
@@ -724,6 +924,7 @@
                 document.getElementById('input-summary').value = '';
                 document.getElementById('input-desc').value = '';
                 document.getElementById('input-url').value = '';
+                document.getElementById('input-featured').checked = false;
             }
 
             document.getElementById('venture-form-modal').classList.remove('hidden');
@@ -746,7 +947,8 @@
                 team: document.getElementById('input-team').value.trim() || '백야 사업팀',
                 summary: document.getElementById('input-summary').value.trim(),
                 desc: document.getElementById('input-desc').value.trim(),
-                url: sanitizeUrl(document.getElementById('input-url').value)
+                url: sanitizeUrl(document.getElementById('input-url').value),
+                featured: document.getElementById('input-featured').checked
             };
 
             if (editId) {
@@ -757,6 +959,7 @@
             }
 
             safeStorageSet('baekya_ventures', ventures);
+            updateStatsAndCounts();
             renderVentures();
             closeVentureFormModal();
         }
@@ -766,7 +969,191 @@
             ventures = ventures.filter(v => Number(v.id) !== Number(id));
             safeStorageSet('baekya_ventures', ventures);
             closeDetailModal();
+            updateStatsAndCounts();
             renderVentures();
+        }
+
+        // 문의 접수 및 관리
+        function submitInquiry(e) {
+            e.preventDefault();
+            const item = {
+                id: Date.now(),
+                name: document.getElementById('inq-name').value.trim(),
+                type: document.getElementById('inq-type').value,
+                contact: document.getElementById('inq-contact').value.trim(),
+                message: document.getElementById('inq-message').value.trim(),
+                createdAt: new Date().toLocaleString('ko-KR')
+            };
+            inquiries.unshift(item);
+            safeStorageSet('baekya_inquiries', inquiries);
+            updateStatsAndCounts();
+            renderInquiries();
+            e.target.reset();
+            const fb = document.getElementById('inq-feedback');
+            fb.classList.remove('hidden');
+            setTimeout(() => fb.classList.add('hidden'), 4000);
+        }
+
+        function renderInquiries() {
+            const box = document.getElementById('inquiries-list');
+            if (!box) return;
+            if (inquiries.length === 0) {
+                box.innerHTML = `<div class="py-8 text-center text-slate-500 border border-dashed border-white/10 rounded-xl">접수된 문의가 없습니다.</div>`;
+                return;
+            }
+            box.innerHTML = inquiries.map(inq => `
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#D4AF37] font-bold">${escapeHtml(inq.type)}</span>
+                            <span class="font-bold text-white">${escapeHtml(inq.name)}</span>
+                            <span class="text-slate-400">(${escapeHtml(inq.contact)})</span>
+                        </div>
+                        <button type="button" onclick="deleteInquiry(${inq.id})" class="text-rose-400 hover:underline">삭제</button>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed pt-1">${escapeHtml(inq.message)}</p>
+                    <div class="text-[10px] text-slate-500">${escapeHtml(inq.createdAt)}</div>
+                </div>
+            `).join('');
+        }
+
+        function deleteInquiry(id) {
+            inquiries = inquiries.filter(i => Number(i.id) !== Number(id));
+            safeStorageSet('baekya_inquiries', inquiries);
+            updateStatsAndCounts();
+            renderInquiries();
+        }
+
+        // 관리자 콘솔 (계정 관리 / 문의함 / 백업)
+        function openAdminConsoleModal(tab = 'accounts') {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            switchConsoleTab(tab);
+            document.getElementById('admin-console-modal').classList.remove('hidden');
+            document.getElementById('admin-console-modal').classList.add('flex');
+        }
+
+        function closeAdminConsoleModal() {
+            document.getElementById('admin-console-modal').classList.add('hidden');
+            document.getElementById('admin-console-modal').classList.remove('flex');
+        }
+
+        function switchConsoleTab(tab) {
+            ['accounts', 'inquiries', 'data'].forEach(name => {
+                const panel = document.getElementById(`console-panel-${name}`);
+                const btn = document.getElementById(`console-tab-${name}`);
+                if (name === tab) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'text-white border-b-2 border-[#D4AF37] pb-1';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'text-slate-500 hover:text-slate-300 pb-1';
+                }
+            });
+
+            if (tab === 'accounts') renderAccountsTable();
+            if (tab === 'inquiries') renderInquiries();
+            if (tab === 'data') exportBackupJson();
+        }
+
+        function renderAccountsTable() {
+            const tbody = document.getElementById('accounts-table-body');
+            const codeInput = document.getElementById('admin-code-input');
+            if (codeInput) codeInput.value = adminCode;
+
+            tbody.innerHTML = users.map(u => {
+                const isSelf = currentUser && currentUser.id === u.id;
+                return `
+                    <tr>
+                        <td class="py-2.5 px-2 font-semibold text-white">${escapeHtml(u.name)}</td>
+                        <td class="py-2.5 px-2 font-mono text-slate-300">${escapeHtml(u.id)}</td>
+                        <td class="py-2.5 px-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${u.role === 'admin' ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'bg-white/10 text-slate-300'}">
+                                ${u.role === 'admin' ? '관리자' : '일반 부원'}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-2 text-right space-x-1.5">
+                            <button type="button" onclick="toggleUserRole('${escapeHtml(u.id)}')" class="px-2 py-1 rounded bg-white/10 text-slate-200 hover:bg-white/20">
+                                ${u.role === 'admin' ? '일반 전환' : '관리자 승급'}
+                            </button>
+                            <button type="button" onclick="deleteUserAccount('${escapeHtml(u.id)}')" ${isSelf ? 'disabled' : ''} class="px-2 py-1 rounded bg-rose-600/20 text-rose-300 disabled:opacity-30 hover:bg-rose-600/30">
+                                삭제
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateAdminCode() {
+            const val = document.getElementById('admin-code-input').value.trim();
+            if (!val) return alert('인증 코드를 입력해 주세요.');
+            adminCode = val;
+            safeStorageSet('baekya_admin_code', adminCode);
+            alert('관리자 가입 인증 코드가 변경되었습니다.');
+        }
+
+        function toggleUserRole(userId) {
+            const target = users.find(u => u.id === userId);
+            if (!target) return;
+            if (currentUser && currentUser.id === userId && target.role === 'admin') {
+                return alert('현재 로그인한 자신의 관리자 권한은 해제할 수 없습니다.');
+            }
+            target.role = target.role === 'admin' ? 'member' : 'admin';
+            safeStorageSet('baekya_users', users);
+            renderAccountsTable();
+        }
+
+        function deleteUserAccount(userId) {
+            if (currentUser && currentUser.id === userId) return;
+            if (!confirm(`'${userId}' 계정을 삭제하시겠습니까?`)) return;
+            users = users.filter(u => u.id !== userId);
+            safeStorageSet('baekya_users', users);
+            renderAccountsTable();
+        }
+
+        function exportBackupJson() {
+            const payload = {
+                version: "3.0",
+                adminCode,
+                users,
+                siteTexts,
+                ventures,
+                inquiries
+            };
+            document.getElementById('backup-json-area').value = JSON.stringify(payload, null, 2);
+        }
+
+        function importBackupJson() {
+            const raw = document.getElementById('backup-json-area').value.trim();
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.ventures)) {
+                    ventures = parsed.ventures;
+                    safeStorageSet('baekya_ventures', ventures);
+                }
+                if (parsed.siteTexts && typeof parsed.siteTexts === 'object') {
+                    siteTexts = { ...defaultSiteTexts, ...parsed.siteTexts };
+                    safeStorageSet('baekya_texts', siteTexts);
+                }
+                if (Array.isArray(parsed.users) && parsed.users.length > 0) {
+                    users = parsed.users;
+                    safeStorageSet('baekya_users', users);
+                }
+                if (Array.isArray(parsed.inquiries)) {
+                    inquiries = parsed.inquiries;
+                    safeStorageSet('baekya_inquiries', inquiries);
+                }
+                if (typeof parsed.adminCode === 'string' && parsed.adminCode.trim()) {
+                    adminCode = parsed.adminCode.trim();
+                    safeStorageSet('baekya_admin_code', adminCode);
+                }
+                applySiteTexts();
+                updateAuthUI();
+                alert('데이터가 복원되었습니다.');
+            } catch (_) {
+                alert('올바른 JSON 형식이 아닙니다.');
+            }
         }
 
         applySiteTexts();
